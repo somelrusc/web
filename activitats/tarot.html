@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarot Escape Room | El Rusc</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --mel: #EDBF7C;
+            --mel-suau: #fdf5e8;
+            --terracota: #BF6E65;
+            --terracota-fosc: #a65950;
+            --fons: #fffcf9;
+            --blanc: #ffffff;
+            --text: #333333;
+            --text-suau: #5c636a;
+            --obscur: #2c3e50;
+            --obscur-suau: #34495e;
+            --vora: #ece4d8;
+            --ombra-suau: 0 12px 35px rgba(44, 62, 80, 0.06);
+            --ombra-forta: 0 24px 60px rgba(44, 62, 80, 0.12);
+            --radi-gran: 24px;
+            --radi-mitja: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--fons);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 6%;
+        }
+
+        /* --- NAV --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 252, 249, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(236, 228, 216, 0.8);
+        }
+
+        .nav-brand {
+            text-decoration: none;
+            color: var(--terracota);
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 1.5px;
+            transition: opacity 0.25s ease;
+        }
+
+        .nav-brand:hover {
+            opacity: 0.82;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--obscur);
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid var(--vora);
+            background: var(--blanc);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .nav-link:hover {
+            border-color: var(--mel);
+            background: var(--mel-suau);
+            color: var(--terracota);
+        }
+
+        .nav-cta {
+            text-decoration: none;
+            color: var(--blanc);
+            background: var(--terracota);
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 9px 18px;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 16px rgba(191, 110, 101, 0.25);
+        }
+
+        .nav-cta:hover {
+            background: var(--obscur);
+            transform: translateY(-1px);
+        }
+
+        /* --- HERO SPLIT --- */
+        .hero {
+            padding: 135px 0 85px;
+            position: relative;
+            background:
+                radial-gradient(circle at 88% 18%, rgba(237, 191, 124, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 12% 85%, rgba(191, 110, 101, 0.08) 0%, transparent 40%),
+                var(--fons);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .eyebrow-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 100px;
+            background: var(--mel-suau);
+            border: 1px solid rgba(237, 191, 124, 0.65);
+            color: var(--terracota);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .eyebrow.dark {
+            background: var(--obscur);
+            border-color: var(--obscur);
+            color: var(--mel);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 4.4vw, 3.65rem);
+            line-height: 1.12;
+            color: var(--obscur);
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-tagline {
+            font-size: 1.16rem;
+            color: var(--text-suau);
+            max-width: 530px;
+            margin-bottom: 34px;
+            font-weight: 500;
+            line-height: 1.72;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 42px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 28px;
+            border-radius: 50px;
+            background: var(--terracota);
+            color: var(--blanc);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.96rem;
+            box-shadow: 0 10px 24px rgba(191, 110, 101, 0.3);
+            transition: all 0.28s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--obscur);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(44, 62, 80, 0.24);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 15px 26px;
+            border-radius: 50px;
+            background: var(--blanc);
+            color: var(--obscur);
+            border: 1px solid var(--vora);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.96rem;
+            transition: all 0.28s ease;
+            cursor: pointer;
+        }
+
+        .btn-secondary i {
+            color: var(--terracota);
+            transition: transform 0.25s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--mel);
+            background: var(--mel-suau);
+            color: var(--terracota);
+        }
+
+        .btn-secondary:hover i {
+            transform: translateY(2px);
+        }
+
+        /* Fitxa tècnica integrada */
+        .specs-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            padding-top: 26px;
+            border-top: 1px solid var(--vora);
+        }
+
+        .spec-mini {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .spec-mini span {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #7c8288;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .spec-mini span i {
+            color: var(--terracota);
+        }
+
+        .spec-mini strong {
+            font-size: 0.98rem;
+            color: var(--obscur);
+            font-weight: 700;
+        }
+
+        /* Collage visual (junt i compacte amb lightbox) */
+        .hero-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 235px 185px;
+            gap: 8px;
+        }
+
+        .gallery-card {
+            position: relative;
+            border-radius: var(--radi-mitja);
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--ombra-suau);
+            border: 2px solid var(--blanc);
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .gallery-card::after {
+            content: "\f00e";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--obscur);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.25s ease;
+        }
+
+        .gallery-card:hover {
+            transform: scale(1.015);
+            box-shadow: var(--ombra-forta);
+            z-index: 2;
+        }
+
+        .gallery-card:hover::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .card-main {
+            grid-column: 1 / span 2;
+        }
+
+        /* --- BANDA EXTRA: RESERVA PROPERA --- */
+        .promo-strip {
+            background: var(--mel-suau);
+            border-top: 1px solid rgba(237, 191, 124, 0.55);
+            border-bottom: 1px solid rgba(237, 191, 124, 0.55);
+            padding: 20px 0;
+        }
+
+        .promo-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .promo-text {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--obscur);
+            font-size: 0.98rem;
+            font-weight: 600;
+        }
+
+        .promo-text i {
+            color: var(--terracota);
+            font-size: 1.25rem;
+        }
+
+        .promo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: var(--obscur);
+            color: var(--blanc);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.86rem;
+            transition: all 0.25s ease;
+        }
+
+        .promo-btn:hover {
+            background: var(--terracota);
+            transform: translateY(-1px);
+        }
+
+        /* --- SECCIÓ NARRATIVA (FONS OBSCUR) --- */
+        .story-band {
+            background: var(--obscur);
+            color: var(--blanc);
+            padding: 95px 0;
+            position: relative;
+            overflow: hidden;
+            scroll-margin-top: 76px;
+        }
+
+        .story-band::before {
+            content: "";
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(237, 191, 124, 0.16) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.3fr;
+            gap: 65px;
+            align-items: start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .story-label {
+            color: var(--mel);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            margin-bottom: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .story-band h2 {
+            font-size: clamp(1.9rem, 3vw, 2.5rem);
+            line-height: 1.22;
+            font-weight: 700;
+            color: var(--blanc);
+        }
+
+        .story-accent {
+            width: 60px;
+            height: 4px;
+            background: var(--terracota);
+            border-radius: 10px;
+            margin-top: 22px;
+        }
+
+        .story-text p {
+            font-size: 1.12rem;
+            line-height: 1.85;
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 22px;
+            font-weight: 400;
+        }
+
+        .story-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- SECCIÓ COL·LABORACIÓ (BENTO GRID) --- */
+        .collab-section {
+            padding: 95px 0 80px;
+        }
+
+        .section-head {
+            max-width: 740px;
+            margin-bottom: 50px;
+        }
+
+        .section-head .eyebrow {
+            margin-bottom: 14px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.85rem, 3vw, 2.45rem);
+            color: var(--obscur);
+            line-height: 1.22;
+            margin-bottom: 16px;
+        }
+
+        .section-head p {
+            font-size: 1.08rem;
+            color: var(--text-suau);
+            line-height: 1.75;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .bento-card {
+            background: var(--blanc);
+            border: 1px solid var(--vora);
+            border-radius: var(--radi-gran);
+            padding: 36px 30px;
+            box-shadow: var(--ombra-suau);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--ombra-forta);
+            border-color: var(--mel);
+        }
+
+        .bento-card.featured {
+            background: var(--terracota);
+            border-color: var(--terracota);
+            color: var(--blanc);
+        }
+
+        .bento-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: var(--mel-suau);
+            color: var(--terracota);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+        }
+
+        .bento-card.featured .bento-icon {
+            background: rgba(255, 255, 255, 0.18);
+            color: var(--blanc);
+        }
+
+        .bento-card h3 {
+            font-size: 1.28rem;
+            color: var(--obscur);
+            font-weight: 700;
+        }
+
+        .bento-card.featured h3 {
+            color: var(--blanc);
+        }
+
+        .bento-card p {
+            font-size: 0.98rem;
+            color: var(--text-suau);
+            line-height: 1.7;
+        }
+
+        .bento-card.featured p {
+            color: rgba(255, 255, 255, 0.94);
+        }
+
+        /* --- BLOC FINAL CTA (COL·LABORAR) --- */
+        .cta-band {
+            padding: 0 0 85px;
+        }
+
+        .cta-panel {
+            background: linear-gradient(135deg, var(--mel-suau) 0%, #fffaf2 100%);
+            border: 1px solid rgba(237, 191, 124, 0.7);
+            border-radius: 32px;
+            padding: 58px 60px;
+            display: grid;
+            grid-template-columns: 1.3fr auto;
+            gap: 40px;
+            align-items: center;
+            box-shadow: var(--ombra-suau);
+        }
+
+        .cta-panel h2 {
+            font-size: clamp(1.8rem, 2.8vw, 2.3rem);
+            color: var(--obscur);
+            margin-bottom: 14px;
+        }
+
+        .cta-panel p {
+            font-size: 1.04rem;
+            color: var(--text-suau);
+            margin-bottom: 8px;
+            max-width: 620px;
+        }
+
+        .cta-panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- SUPORT I FOOTER --- */
+        .support-bar {
+            padding: 36px 0;
+            border-top: 1px solid var(--vora);
+            text-align: center;
+            background: var(--blanc);
+        }
+
+        .support-bar img {
+            max-width: 260px;
+            width: 100%;
+            height: auto;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .support-bar img:hover {
+            opacity: 1;
+        }
+
+        footer {
+            padding: 24px 6%;
+            text-align: center;
+            background: var(--fons);
+            border-top: 1px solid var(--vora);
+            color: #7c8288;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(44, 62, 80, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: 92vw;
+            max-height: 86vh;
+            border-radius: 18px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: var(--blanc);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            background: var(--terracota);
+        }
+
+        /* --- ANIMACIÓ SUAU AL FER SCROLL --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 980px) {
+            .hero-grid,
+            .story-grid,
+            .bento-grid,
+            .cta-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 118px 0 65px;
+            }
+
+            .hero-visual {
+                grid-template-rows: 220px 160px;
+            }
+
+            .story-band,
+            .collab-section {
+                padding: 70px 0;
+            }
+
+            .cta-panel {
+                padding: 40px 32px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-cta {
+                display: none;
+            }
+
+            .specs-strip {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .hero-visual {
+                grid-template-columns: 1fr;
+                grid-template-rows: 220px 160px 160px;
+                gap: 8px;
+            }
+
+            .card-main {
+                grid-column: auto;
+            }
+
+            .btn-primary,
+            .btn-secondary,
+            .promo-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-brand">EL RUSC</a>
+        <div class="nav-actions">
+            <a href="https://somelrusc.github.io/web/activitats" class="nav-link">
+                <i class="fas fa-chevron-left"></i> Activitats
+            </a>
+            <a href="https://tickets.elrusc.org" target="_blank" rel="noopener noreferrer" class="nav-cta">
+                Reserva ara
+            </a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="eyebrow-row">
+                        <span class="eyebrow"><i class="fas fa-moon"></i> Escape Room</span>
+                        <span class="eyebrow dark"><i class="fas fa-star"></i> Novetat 2027</span>
+                        <span class="eyebrow"><i class="fas fa-microchip"></i> Tecnologia 100% pròpia</span>
+                    </div>
+                    <h1>Tarot Escape Room</h1>
+                    <p class="hero-tagline">Una experiència immersiva de misteri i terror creada amb tecnologia 100% pròpia per posar a prova la intuïció, l'observació i el treball en equip al voltant del llegat de Madame Delune.</p>
+
+                    <div class="hero-buttons">
+                        <a href="https://tickets.elrusc.org" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                            <i class="fas fa-ticket-alt"></i> Reserva ara
+                        </a>
+                        <a href="#rerefons" class="btn-secondary" id="btnHistoria">
+                            <i class="fas fa-book-open"></i> Descobrir la història
+                        </a>
+                    </div>
+
+                    <div class="specs-strip">
+                        <div class="spec-mini">
+                            <span><i class="fas fa-ghost"></i> Temàtica</span>
+                            <strong>Misteri i terror</strong>
+                        </div>
+                        <div class="spec-mini">
+                            <span><i class="fas fa-users"></i> Equips òptims</span>
+                            <strong>Fins a 5 participants</strong>
+                        </div>
+                        <div class="spec-mini">
+                            <span><i class="fas fa-user-check"></i> Edat recomanada</span>
+                            <strong>+16 anys</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galeria amb les 3 fotografies en ordre -->
+                <div class="hero-visual">
+                    <div class="gallery-card card-main"
+                         role="img"
+                         aria-label="Imatge principal de Tarot Escape Room"
+                         data-full="https://i.ibb.co/2Yc4CFGZ/Whats-App-Image-2026-12-29-at-15-04-32-3.jpg"
+                         style="background-image: url('https://i.ibb.co/2Yc4CFGZ/Whats-App-Image-2026-12-29-at-15-04-32-3.jpg');">
+                    </div>
+                    <div class="gallery-card"
+                         role="img"
+                         aria-label="Detall i tecnologia de Tarot Escape Room"
+                         data-full="https://i.ibb.co/mFB6VQ9F/Whats-App-Image-2026-12-29-at-15-04-32.jpg"
+                         style="background-image: url('https://i.ibb.co/mFB6VQ9F/Whats-App-Image-2026-12-29-at-15-04-32.jpg');">
+                    </div>
+                    <div class="gallery-card"
+                         role="img"
+                         aria-label="Ambientació de Tarot Escape Room"
+                         data-full="https://i.ibb.co/Zzf6TycV/Whats-App-Image-2026-12-29-at-15-04-32-1.jpg"
+                         style="background-image: url('https://i.ibb.co/Zzf6TycV/Whats-App-Image-2026-12-29-at-15-04-32-1.jpg');">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Extra destacat per aconseguir reserves dels propers passis -->
+    <div class="promo-strip">
+        <div class="container">
+            <div class="promo-inner">
+                <div class="promo-text">
+                    <i class="far fa-calendar-check"></i>
+                    <span><strong>Pròxims passis gratuïts:</strong> 23 i 24 de gener al Molí Jove (Zona Zero). Places limitades.</span>
+                </div>
+                <a href="https://tickets.elrusc.org" target="_blank" rel="noopener noreferrer" class="promo-btn">
+                    RESERVAR A TICKETS.ELRUSC.ORG <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <section id="rerefons" class="story-band">
+        <div class="container">
+            <div class="story-grid reveal">
+                <div>
+                    <span class="story-label"><i class="fas fa-book-open"></i> La llegenda</span>
+                    <h2>Madame Delune i el secret de l'última carta</h2>
+                    <div class="story-accent"></div>
+                </div>
+                <div class="story-text">
+                    <p>Tot va començar durant els preparatius d'una exposició dedicada a una famosa tarotista molinenca del segle XIX, Madame Delune. Entre cartes, objectes personals i antigues pertinences originals de la protagonista, tot semblava estar sota control... fins que van començar a succeir coses estranyes.</p>
+                    <p>Objectes que semblen tenir vida pròpia, misteris que no encaixen i una sensació inquietant que alguna cosa no va bé. Allò que havia de ser una exposició sobre la vida i el llegat d'una coneguda tarotista s'ha convertit en un enigma ple de preguntes sense resposta que els participants han de desxifrar treballant plegats.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="collab-section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow"><i class="fas fa-handshake"></i> Col·laboració i innovació</span>
+                <h2>Una proposta immersiva per a entitats i programacions juvenils</h2>
+                <p>Com a associació juvenil, desenvolupem aquest nou format escenogràfic i narratiu per enriquir programacions culturals, festes, espais joves i jornades d'entitats amb una experiència de gran capacitat d'atracció.</p>
+            </div>
+
+            <div class="bento-grid reveal">
+                <article class="bento-card">
+                    <div class="bento-icon"><i class="fas fa-ghost"></i></div>
+                    <h3>Immersió narrativa i ambiental</h3>
+                    <p>L'experiència genera tensió i misteri a través de l'escenografia, els efectes ambientals i la història, sense interacció ni contacte físic amb els participants.</p>
+                </article>
+
+                <article class="bento-card featured">
+                    <div class="bento-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Tecnologia 100% pròpia</h3>
+                    <p>És el primer escape room del Rusc que incorpora tecnologia desenvolupada íntegrament per nosaltres: lectors, il·luminació intel·ligent i el nostre projecte més avançat a nivell tecnològic.</p>
+                </article>
+
+                <article class="bento-card">
+                    <div class="bento-icon"><i class="fas fa-puzzle-piece"></i></div>
+                    <h3>Coorganització i adaptació</h3>
+                    <p>Dissenyat per integrar-se en programacions de joventut i activitats culturals, oferint un format participatiu i engrescador per al públic jove (+16 anys).</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="container">
+            <div class="cta-panel reveal">
+                <div>
+                    <h2>Fem-ho possible</h2>
+                    <p>Vols portar el Tarot Escape Room al teu municipi, espai juvenil, fira o entitat?</p>
+                    <p>Escriu-nos i busquem la manera d'adaptar l'activitat, quadrar calendaris i col·laborar mútuament.</p>
+                </div>
+                <div>
+                    <a href="mailto:somelrusc@gmail.com?subject=Col·laboració%20Tarot%20Escape%20Room" class="btn-primary">
+                        PROPOSAR COL·LABORACIÓ <i class="fas fa-paper-plane"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="support-bar">
+        <div class="container">
+            <img src="https://molinsderei.cat/wp-content/uploads/2022/11/Logotipajuntamentprojectes-768x253.png" alt="Amb la col·laboració de l'Ajuntament de Molins de Rei">
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2027 El Rusc - Associació Juvenil</p>
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Tancar imatge">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="lightboxImg" src="" alt="Imatge ampliada">
+    </div>
+
+    <script>
+        // Desplaçament suau cap a la secció de la història
+        const btnHistoria = document.getElementById('btnHistoria');
+        const seccioRerefons = document.getElementById('rerefons');
+
+        if (btnHistoria && seccioRerefons) {
+            btnHistoria.addEventListener('click', (e) => {
+                e.preventDefault();
+                seccioRerefons.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+
+        // Lightbox per ampliar les fotografies
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        document.querySelectorAll('.gallery-card').forEach(card => {
+            card.addEventListener('click', () => {
+                lightboxImg.src = card.dataset.full;
+                lightboxImg.alt = card.getAttribute('aria-label');
+                lightbox.classList.add('active');
+                lightbox.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            lightbox.setAttribute('aria-hidden', 'true');
+        };
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Aparició suau dels blocs en fer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
