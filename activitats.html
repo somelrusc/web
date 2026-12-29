@@ -4,448 +4,992 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Activitats i Projectes | El Rusc</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
             --mel: #EDBF7C;
-            --mel-light: #f7e3c5;
+            --mel-suau: #fdf5e8;
             --terracota: #BF6E65;
-            --terracota-dark: #a15951;
+            --terracota-fosc: #a65950;
             --fons: #fffcf9;
+            --blanc: #ffffff;
             --text: #333333;
-            --smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --text-suau: #5c636a;
+            --obscur: #2c3e50;
+            --vora: #ece4d8;
+            --ombra-suau: 0 12px 35px rgba(44, 62, 80, 0.05);
+            --ombra-forta: 0 22px 50px rgba(44, 62, 80, 0.11);
+            --radi-gran: 24px;
+            --radi-mitja: 18px;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             font-family: 'Quicksand', sans-serif;
             background-color: var(--fons);
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 6%;
         }
 
         /* --- NAV --- */
         nav {
             position: fixed;
-            top: 0; width: 100%;
-            padding: 20px 8%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 16px 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(15px);
+            background: rgba(255, 252, 249, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             z-index: 1000;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            border-bottom: 1px solid rgba(236, 228, 216, 0.8);
         }
 
-        .logo { font-weight: 700; color: var(--terracota); text-decoration: none; font-size: 1.5rem; letter-spacing: 1px; }
+        .nav-brand {
+            text-decoration: none;
+            color: var(--terracota);
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 1.5px;
+            transition: opacity 0.25s ease;
+        }
 
-        /* --- HERO --- */
-        .hero-projects {
-            height: 40vh;
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1595744043037-68de3376ed59?q=80&w=927&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
-            background-size: cover;
-            background-position: center;
+        .nav-brand:hover {
+            opacity: 0.82;
+        }
+
+        .nav-actions {
             display: flex;
-            justify-content: center;
             align-items: center;
-            color: white;
-            padding-top: 60px;
+            gap: 12px;
         }
 
-        .hero-projects h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 700; letter-spacing: 2px; }
+        .nav-link {
+            text-decoration: none;
+            color: var(--obscur);
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid var(--vora);
+            background: var(--blanc);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
 
-        /* --- GRID --- */
-        .container { max-width: 1200px; margin: 0 auto; padding: 60px 5%; }
+        .nav-link:hover {
+            border-color: var(--mel);
+            background: var(--mel-suau);
+            color: var(--terracota);
+        }
+
+        .nav-cta {
+            text-decoration: none;
+            color: var(--blanc);
+            background: var(--terracota);
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 9px 18px;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 16px rgba(191, 110, 101, 0.25);
+        }
+
+        .nav-cta:hover {
+            background: var(--obscur);
+            transform: translateY(-1px);
+        }
+
+        /* --- HERO EDITORIAL --- */
+        .hero {
+            padding: 138px 0 65px;
+            background:
+                radial-gradient(circle at 86% 20%, rgba(237, 191, 124, 0.24) 0%, transparent 45%),
+                radial-gradient(circle at 12% 85%, rgba(191, 110, 101, 0.08) 0%, transparent 40%),
+                var(--fons);
+            border-bottom: 1px solid var(--vora);
+        }
+
+        .hero-inner {
+            max-width: 780px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 100px;
+            background: var(--mel-suau);
+            border: 1px solid rgba(237, 191, 124, 0.65);
+            color: var(--terracota);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            line-height: 1.1;
+            color: var(--obscur);
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.16rem;
+            color: var(--text-suau);
+            max-width: 620px;
+            margin-bottom: 30px;
+            font-weight: 500;
+            line-height: 1.72;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 14px 26px;
+            border-radius: 50px;
+            background: var(--terracota);
+            color: var(--blanc);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.94rem;
+            box-shadow: 0 8px 20px rgba(191, 110, 101, 0.28);
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--obscur);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 14px 24px;
+            border-radius: 50px;
+            background: var(--blanc);
+            color: var(--obscur);
+            border: 1px solid var(--vora);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.94rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--mel);
+            background: var(--mel-suau);
+            color: var(--terracota);
+        }
+
+        /* --- SECCIONS --- */
+        .section {
+            padding: 72px 0 20px;
+            scroll-margin-top: 76px;
+        }
 
         .section-header {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 35px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--vora);
         }
-        .section-header h2 { font-size: 1.8rem; font-weight: 700; color: var(--text); }
 
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--mel-suau);
+            color: var(--terracota);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+
+        .section-title.muted i {
+            background: #f2f2f2;
+            color: #777;
+        }
+
+        .section-title h2 {
+            font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+            font-weight: 700;
+            color: var(--obscur);
+        }
+
+        /* --- GRAELLA D'ACTIVITATS (2 + 2 + 1 GRAN) --- */
         .project-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 30px;
-            margin-bottom: 70px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
         }
 
-        /* --- CARDS --- */
         .project-card {
-            background: white;
-            border-radius: 24px;
+            background: var(--blanc);
+            border-radius: var(--radi-gran);
             overflow: hidden;
             display: flex;
             flex-direction: column;
             text-decoration: none;
             color: inherit;
-            transition: var(--smooth);
-            border: 1px solid #f0f0f0;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            border: 1px solid var(--vora);
+            box-shadow: var(--ombra-suau);
         }
 
         .project-card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-6px);
             border-color: var(--mel);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            box-shadow: var(--ombra-forta);
+        }
+
+        /* Targeta gran d'ample complet per a la 5a activitat */
+        .project-card.wide {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            background: linear-gradient(135deg, var(--obscur) 0%, #34495e 100%);
+            border-color: var(--obscur);
+            color: var(--blanc);
+        }
+
+        .project-card.wide:hover {
+            border-color: var(--mel);
         }
 
         .card-img {
-            height: 220px;
+            position: relative;
+            height: 245px;
             background-size: cover;
             background-position: center;
             display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            padding: 16px;
+        }
+
+        .project-card.wide .card-img {
+            height: 100%;
+            min-height: 290px;
+        }
+
+        .card-badge {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            font-size: 3.5rem;
-            color: white;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--obscur);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
         }
 
-        .card-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
-        .card-body h3 { font-size: 1.5rem; margin-bottom: 12px; color: var(--terracota); font-weight: 700; }
-        .card-body p { font-size: 1rem; color: #666; margin-bottom: 20px; flex-grow: 1; }
-
-        .card-icons {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 15px;
-            padding-top: 15px;
-            border-top: 1px solid #f5f5f5;
+        .card-badge.new {
+            background: var(--terracota);
+            color: var(--blanc);
         }
 
-        .icon-item {
+        .card-badge.dark {
+            background: var(--obscur);
+            color: var(--mel);
+        }
+
+        .card-body {
+            padding: 26px 26px 24px;
+            flex-grow: 1;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: #999;
-            text-transform: uppercase;
         }
-        .icon-item i { font-size: 1.1rem; color: var(--mel); }
 
-        /* --- AGENDA (SISTEMA DINÀMIC I AMPLIABLE) --- */
+        .project-card.wide .card-body {
+            padding: 40px 38px;
+            justify-content: center;
+        }
+
+        .card-body h3 {
+            font-size: 1.42rem;
+            margin-bottom: 10px;
+            color: var(--obscur);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .project-card.wide .card-body h3 {
+            font-size: 1.8rem;
+            color: var(--blanc);
+            margin-bottom: 14px;
+        }
+
+        .card-body p {
+            font-size: 0.98rem;
+            color: var(--text-suau);
+            margin-bottom: 20px;
+            flex-grow: 1;
+            line-height: 1.65;
+        }
+
+        .project-card.wide .card-body p {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 1.04rem;
+            flex-grow: 0;
+            margin-bottom: 26px;
+        }
+
+        .card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-top: 15px;
+            border-top: 1px solid #f2ede6;
+        }
+
+        .project-card.wide .card-meta {
+            border-top-color: rgba(255, 255, 255, 0.16);
+            margin-bottom: 24px;
+        }
+
+        .meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #6b7280;
+        }
+
+        .meta-item i {
+            color: var(--terracota);
+        }
+
+        .project-card.wide .meta-item {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .project-card.wide .meta-item i {
+            color: var(--mel);
+        }
+
+        .wide-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            padding: 12px 24px;
+            border-radius: 50px;
+            background: var(--terracota);
+            color: var(--blanc);
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .project-card.wide:hover .wide-cta {
+            background: var(--mel);
+            color: var(--obscur);
+            transform: translateX(3px);
+        }
+
+        /* --- AGENDA --- */
         .agenda-list {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 18px;
         }
 
         .agenda-item {
-            background: white;
-            border: 1px solid #eee;
+            background: var(--blanc);
+            border: 1px solid var(--vora);
             border-radius: 20px;
-            padding: 25px;
+            padding: 22px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.01);
-            transition: var(--smooth);
+            gap: 22px;
+            box-shadow: 0 6px 20px rgba(44, 62, 80, 0.03);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .agenda-item:hover {
             border-color: var(--mel);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.04);
-            transform: scale(1.005);
+            box-shadow: var(--ombra-suau);
+            transform: translateY(-2px);
+        }
+
+        .agenda-item.past {
+            background: #fcfaf7;
+            opacity: 0.92;
         }
 
         .agenda-date {
-            background: var(--mel-light);
+            background: var(--mel-suau);
+            border: 1px solid rgba(237, 191, 124, 0.65);
             color: #7a5822;
-            padding: 15px;
+            padding: 14px 12px;
             border-radius: 16px;
             text-align: center;
-            min-width: 90px;
+            min-width: 92px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .agenda-item.past .agenda-date {
+            background: #f2f2f2;
+            border-color: #e5e5e5;
+            color: #777;
+        }
+
+        .agenda-date .day {
+            font-size: 1.75rem;
+            display: block;
+            line-height: 1;
+        }
+
+        .agenda-date .month {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            display: block;
+            margin-top: 3px;
+        }
+
+        .agenda-date .year {
+            font-size: 0.74rem;
+            opacity: 0.8;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .agenda-info {
+            flex-grow: 1;
+        }
+
+        .agenda-info h3 {
+            font-size: 1.24rem;
+            color: var(--obscur);
+            margin-bottom: 4px;
             font-weight: 700;
         }
 
-        .agenda-date .day { font-size: 1.8rem; display: block; line-height: 1; }
-        .agenda-date .month { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
-        .agenda-date .year { font-size: 0.75rem; opacity: 0.8; display: block; margin-top: 2px; }
-
-        .agenda-info { flex-grow: 1; }
-        .agenda-info h3 { font-size: 1.3rem; color: var(--text); margin-bottom: 4px; font-weight: 700; }
-        .agenda-info p { font-size: 0.95rem; color: #666; }
-        .agenda-info .tags { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
-        .agenda-info .tag { background: #f5f5f5; font-size: 0.75rem; padding: 4px 10px; border-radius: 50px; color: #777; font-weight: 500; }
-        .agenda-info .tag.canceled { background: #fee2e2; color: #b91c1c; }
-
-        /* Botons de Calendari Dropdown / Accions */
-        .calendar-actions {
-            position: relative;
-            display: inline-block;
+        .agenda-item.past .agenda-info h3 {
+            color: #555;
         }
 
-        .btn-calendar {
-            background: var(--terracota);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 50px;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
+        .agenda-info p {
+            font-size: 0.94rem;
+            color: var(--text-suau);
+        }
+
+        .tags {
+            margin-top: 10px;
             display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: var(--smooth);
-            text-decoration: none;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
-        .btn-calendar:hover {
-            background: var(--terracota-dark);
-            box-shadow: 0 5px 15px rgba(191, 110, 101, 0.3);
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f5f2ed;
+            font-size: 0.74rem;
+            padding: 4px 11px;
+            border-radius: 50px;
+            color: #5f6368;
+            font-weight: 600;
+        }
+
+        .tag.free {
+            background: #e6f4ea;
+            color: #1e6b3a;
+        }
+
+        .tag.canceled {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .agenda-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-ticket {
+            background: var(--terracota);
+            color: var(--blanc);
+            padding: 11px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 16px rgba(191, 110, 101, 0.26);
+        }
+
+        .btn-ticket:hover {
+            background: var(--obscur);
+            transform: translateY(-1px);
+        }
+
+        .btn-calendar-ghost {
+            background: var(--blanc);
+            color: var(--obscur);
+            border: 1px solid var(--vora);
+            padding: 11px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-calendar-ghost:hover {
+            border-color: var(--mel);
+            background: var(--mel-suau);
+            color: var(--terracota);
         }
 
         /* --- FOOTER --- */
         footer {
-            padding: 40px;
+            margin-top: 75px;
+            padding: 30px 6%;
             text-align: center;
-            background: #fdfdfd;
-            border-top: 1px solid #eee;
-            color: #999;
+            background: var(--blanc);
+            border-top: 1px solid var(--vora);
+            color: #7c8288;
             font-size: 0.9rem;
+            font-weight: 500;
         }
 
-        @media (max-width: 768px) {
-            .project-grid { grid-template-columns: 1fr; }
-            .agenda-item { flex-direction: column; text-align: center; align-items: center; padding: 20px; }
-            .agenda-date { width: 100%; max-width: 120px; }
-            .calendar-actions { width: 100%; }
-            .btn-calendar { justify-content: center; width: 100%; }
-            .agenda-info .tags { justify-content: center; }
+        @media (max-width: 820px) {
+            .project-card.wide {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card.wide .card-img {
+                min-height: 220px;
+            }
+
+            .agenda-item {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+            }
+
+            .agenda-date {
+                min-width: 80px;
+                padding: 10px 14px;
+            }
+
+            .agenda-actions {
+                width: 100%;
+            }
+
+            .btn-ticket,
+            .btn-calendar-ghost {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .nav-cta {
+                display: none;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 116px 0 48px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <a href="index.html" class="logo">EL RUSC</a>
-        <a href="index.html" style="text-decoration:none; color:var(--text); font-weight:700;">
-            <i class="fas fa-chevron-left"></i> INICI
-        </a>
+        <a href="index.html" class="nav-brand">EL RUSC</a>
+        <div class="nav-actions">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-chevron-left"></i> Inici
+            </a>
+            <a href="https://tickets.elrusc.org" target="_blank" rel="noopener noreferrer" class="nav-cta">
+                Entrades
+            </a>
+        </div>
     </nav>
 
-    <header class="hero-projects">
-        <h1>PROJECTES</h1>
-    </header>
-
-    <main class="container">
-        
-        <div class="section-header">
-            <i class="fas fa-rocket" style="color: var(--terracota); font-size: 1.5rem;"></i>
-            <h2>Activitats Destacades</h2>
-        </div>
-        
-        <div class="project-grid">
-            <a href="https://somelrusc.github.io/web/activitats/misteris" class="project-card">
-                <div class="card-img" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://i.ibb.co/fV7RCf6h/Whats-App-Image-2026-05-10-at-18-47-59-2.jpg');">
-                    <i class="fas fa-key"></i>
-                </div>
-                <div class="card-body">
-                    <h3>Els Misteris de la Fàbrica Ferrer i Mora</h3>
-                    <p>Un escape room històric per descobrir el patrimoni industrial de Molins de Rei a través d'enigmes i acció.</p>
-                    <div class="card-icons">
-                        <div class="icon-item"><i class="fas fa-users"></i><span>2-6 Jugadors</span></div>
-                        <div class="icon-item"><i class="fas fa-clock"></i><span>60 Minuts</span></div>
-                        <div class="icon-item"><i class="fas fa-brain"></i><span>Enigmes</span></div>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://somelrusc.github.io/web/activitats/molinspoly" class="project-card">
-                <div class="card-img" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://i.ibb.co/rRb1Gyhf/Whats-App-Image-2026-04-15-at-17-27-42.jpg');">
-                    <i class="fas fa-map-marked-alt"></i>
-                </div>
-                <div class="card-body">
-                    <h3>Molinspoly</h3>
-                    <p>El joc de taula gegant on el carrer és el taulell. Una experiència participativa per a totes les edats.</p>
-                    <div class="card-icons">
-                        <div class="icon-item"><i class="fas fa-expand-arrows-alt"></i><span>25m2</span></div>
-                        <div class="icon-item"><i class="fas fa-street-view"></i><span>Vila</span></div>
-                        <div class="icon-item"><i class="fas fa-dice"></i><span>Joc</span></div>
-                    </div>
-                </div>
-            </a>
-
-            <a href="#" class="project-card">
-                <div class="card-img" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://i.ibb.co/7dgMSNQJ/Gemini-Generated-Image.png');">
-                    <i class="fas fa-moon"></i>
-                </div>
-                <div class="card-body">
-                    <h3>Tarot: Escape Room</h3> 
-                    <p>Una experiència immersiva plena de misteri, endevinació, enigmes i terror. Arriba el gener del 2027.</p>
-                    <div class="card-icons">
-                        <div class="icon-item"><i class="fas fa-users"></i><span>Properament</span></div>
-                        <div class="icon-item"><i class="fas fa-clock"></i><span>Properament</span></div>
-                        <div class="icon-item"><i class="fas fa-ghost"></i><span>Terror</span></div>
-                    </div>
-                </div>
-            </a>
-
-            <a href="mailto:somelrusc@gmail.com" class="project-card">
-                <div class="card-img" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1000&auto=format&fit=crop');">
-                    <i class="fas fa-wand-magic-sparkles"></i>
-                </div>
-                <div class="card-body">
-                    <h3>Projectes a mida</h3>
-                    <p>Dissenyem activitats exclusives per a instituts, entitats o grups. Tens una idea? Nosaltres la fem realitat.</p>
-                    <div class="card-icons">
-                        <div class="icon-item"><i class="fas fa-pencil-ruler"></i><span>Disseny</span></div>
-                        <div class="icon-item"><i class="fas fa-lightbulb"></i><span>Idees</span></div>
-                        <div class="icon-item"><i class="fas fa-envelope"></i><span>Contacte</span></div>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="section-header">
-            <i class="fas fa-calendar-alt" style="color: var(--mel); font-size: 1.5rem;"></i>
-            <h2>Propers Esdeveniments</h2>
-        </div>
-
-        <div class="agenda-list">
-            
-            <div class="agenda-item">
-                <div class="agenda-date">
-                    <span class="day">31</span>
-                    <span class="month">Oct</span>
-                    <span class="year">2026</span>
-                </div>
-                <div class="agenda-info">
-                    <h3>Terror Les Conserves</h3>
-                    <p>Properament més info. Estigueu atents per no perdre-us cap detall!</p>
-                    <p>☾❦♱⋆∞⸸∞⟡</p>
-                    <div class="tags">
-                        <span class="tag"><i class="fas fa-handshake"></i> AVV Les Guardioles</span>
-                        <span class="tag"><i class="fas fa-handshake"></i> Ajuntament de Molins de Rei</span>
-                    </div>
-                </div>
-                <div class="calendar-actions">
-                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Terror+Les+Conserves+-+El+Rusc&dates=20261031T180000Z/20261031T235900Z&details=Activitat+organitzada+per+El+Rusc+-+Associaci%C3%B3+Juvenil+en+conveni+amb+l%27AVV+Les+Guardioles+i+l%27Ajuntament+de+Molins+de+Rei.+Properament+m%C3%A9s+info!&location=Les+Guardioles,+Molins+de+Rei" 
-                       target="_blank" 
-                       class="btn-calendar">
-                        <i class="far fa-calendar-plus"></i> Afegir al calendari
+    <header class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <span class="eyebrow"><i class="fas fa-compass"></i> Catàleg i agenda</span>
+                <h1>Activitats i projectes</h1>
+                <p>Descobreix les experiències immersives, jocs gegants i iniciatives culturals creades i coorganitzades per El Rusc a Molins de Rei.</p>
+                <div class="hero-buttons">
+                    <a href="#projectes" class="btn-primary">
+                        <i class="fas fa-rocket"></i> Veure activitats
+                    </a>
+                    <a href="#agenda" class="btn-secondary">
+                        <i class="far fa-calendar-alt"></i> Pròxims esdeveniments
                     </a>
                 </div>
             </div>
-
         </div>
+    </header>
 
-        <div class="section-header" style="margin-top: 50px;">
-            <i class="fas fa-history" style="color: #999; font-size: 1.5rem;"></i>
-            <h2>Esdeveniments Passats</h2>
-        </div>
+    <main class="container">
 
-        <div class="agenda-list">
-
-            <!-- 2026 -->
-            <div class="agenda-item">
-                <div class="agenda-date" style="background: #f5f5f5; color: #888;">
-                    <span class="day">20</span>
-                    <span class="month">Jul</span>
-                    <span class="year">2026</span>
-                </div>
-                <div class="agenda-info">
-                    <h3 style="color: #555;">Els Misteris de la Fàbrica Ferrer i Mora</h3>
-                    <p>Sessió especial "Estiu Jove 2026"</p>
-                    <div class="tags">
-                        <span class="tag"><i class="fas fa-handshake"></i> Ajuntament de Molins de Rei</span>
-                    </div>
+        <!-- GALERIA PRINCIPAL (2 + 2 + 1 GRAN) -->
+        <section id="projectes" class="section">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fas fa-rocket"></i>
+                    <h2>Activitats destacades</h2>
                 </div>
             </div>
 
-            <div class="agenda-item">
-                <div class="agenda-date" style="background: #f5f5f5; color: #888;">
-                    <span class="day">09</span>
-                    <span class="month">Jul</span>
-                    <span class="year">2026</span>
-                </div>
-                <div class="agenda-info">
-                    <h3 style="color: #555;">Molinspoly</h3>
-                    <p>Sessió especial "Estiu Jove 2026"</p>
-                    <div class="tags">
-                        <span class="tag"><i class="fas fa-handshake"></i> Ajuntament de Molins de Rei</span>
+            <div class="project-grid">
+                <!-- Fila 1 - 1: Tarot Escape Room -->
+                <a href="https://somelrusc.github.io/web/activitats/tarot" class="project-card">
+                    <div class="card-img" style="background-image: linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.45)), url('https://i.ibb.co/2Yc4CFGZ/Whats-App-Image-2026-12-29-at-15-04-32-3.jpg');">
+                        <span class="card-badge new"><i class="fas fa-star"></i> Novetat 2027</span>
                     </div>
+                    <div class="card-body">
+                        <h3>Tarot Escape Room</h3>
+                        <p>Una experiència immersiva de misteri i terror amb tecnologia 100% pròpia al voltant del llegat de Madame Delune.</p>
+                        <div class="card-meta">
+                            <span class="meta-item"><i class="fas fa-users"></i> Fins a 5</span>
+                            <span class="meta-item"><i class="fas fa-user-check"></i> +16 anys</span>
+                            <span class="meta-item"><i class="fas fa-microchip"></i> Tecnologia pròpia</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Fila 1 - 2: Els Misteris de la Fàbrica Ferrer i Mora -->
+                <a href="https://somelrusc.github.io/web/activitats/misteris" class="project-card">
+                    <div class="card-img" style="background-image: linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.45)), url('https://i.ibb.co/fV7RCf6h/Whats-App-Image-2026-05-10-at-18-47-59-2.jpg');">
+                        <span class="card-badge"><i class="fas fa-lock"></i> Escape Room</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Els Misteris de la Fàbrica Ferrer i Mora</h3>
+                        <p>Un escape room històric per descobrir el patrimoni industrial de Molins de Rei a través d'enigmes i treball en equip.</p>
+                        <div class="card-meta">
+                            <span class="meta-item"><i class="fas fa-users"></i> 2 – 8 jugadors</span>
+                            <span class="meta-item"><i class="far fa-clock"></i> 60 minuts</span>
+                            <span class="meta-item"><i class="fas fa-brain"></i> Enigmes</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Fila 2 - 1: Molinspoly -->
+                <a href="https://somelrusc.github.io/web/activitats/molinspoly" class="project-card">
+                    <div class="card-img" style="background-image: linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.45)), url('https://i.ibb.co/rRb1Gyhf/Whats-App-Image-2026-04-15-at-17-27-42.jpg');">
+                        <span class="card-badge"><i class="fas fa-dice"></i> Joc gegant</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Molinspoly</h3>
+                        <p>El joc de taula gegant on el carrer és el taulell. Una experiència participativa ambientada a Molins de Rei.</p>
+                        <div class="card-meta">
+                            <span class="meta-item"><i class="fas fa-expand-arrows-alt"></i> 25 m²</span>
+                            <span class="meta-item"><i class="fas fa-users"></i> 4 – 16</span>
+                            <span class="meta-item"><i class="fas fa-street-view"></i> Vila</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Fila 2 - 2: Terror Les Conserves -->
+                <a href="https://somelrusc.github.io/web/activitats/terror" class="project-card">
+                    <div class="card-img" style="background-image: linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.45)), url('https://i.ibb.co/8gjtBtQ4/Baner.jpg');">
+                        <span class="card-badge dark"><i class="fas fa-ghost"></i> Coorganització</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Terror Les Conserves</h3>
+                        <p>Activitat coorganitzada des del 2026, reunint de nou l'equip per recuperar el projecte amb l'edició «La boda».</p>
+                        <div class="card-meta">
+                            <span class="meta-item"><i class="far fa-calendar-check"></i> Des de 2026</span>
+                            <span class="meta-item"><i class="fas fa-theater-masks"></i> La boda</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Fila 3 - GRAN: Projectes a mida -->
+                <a href="mailto:somelrusc@gmail.com?subject=Proposta%20projecte%20a%20mida" class="project-card wide">
+                    <div class="card-img" style="background-image: linear-gradient(rgba(44,62,80,0.22), rgba(44,62,80,0.48)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1000&auto=format&fit=crop');">
+                        <span class="card-badge"><i class="fas fa-wand-magic-sparkles"></i> A mida</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Projectes a mida</h3>
+                        <p>Dissenyem activitats exclusives per a instituts, entitats, ajuntaments o grups. Tens una idea o un espai? Nosaltres t'ajudem a fer-la realitat.</p>
+                        <div class="card-meta">
+                            <span class="meta-item"><i class="fas fa-pencil-ruler"></i> Disseny</span>
+                            <span class="meta-item"><i class="fas fa-lightbulb"></i> Idees</span>
+                            <span class="meta-item"><i class="fas fa-envelope"></i> Contacte directe</span>
+                        </div>
+                        <span class="wide-cta">Proposar una idea <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PRÒXIMS ESDEVENIMENTS -->
+        <section id="agenda" class="section">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="far fa-calendar-alt"></i>
+                    <h2>Pròxims esdeveniments</h2>
                 </div>
             </div>
 
-            <div class="agenda-item">
-                <div class="agenda-date" style="background: #f5f5f5; color: #888;">
-                    <span class="day" style="font-size: 1.3rem;">27-09</span>
-                    <span class="month">Mar-Mai</span>
-                    <span class="year">2026</span>
+            <div class="agenda-list">
+                <!-- 23 gener 2027 -->
+                <div class="agenda-item">
+                    <div class="agenda-date">
+                        <span class="day">23</span>
+                        <span class="month">Gen</span>
+                        <span class="year">2027</span>
+                    </div>
+                    <div class="agenda-info">
+                        <h3>Tarot: Escape Room</h3>
+                        <p>Escape room de misteri i terror a la planta baixa del Molí Jove (Zona Zero). Places limitades.</p>
+                        <div class="tags">
+                            <span class="tag free"><i class="fas fa-ticket-alt"></i> Gratuït</span>
+                            <span class="tag"><i class="fas fa-map-marker-alt"></i> Molí Jove – Zona Zero</span>
+                            <span class="tag"><i class="fas fa-user-check"></i> +16 anys</span>
+                        </div>
+                    </div>
+                    <div class="agenda-actions">
+                        <a href="https://tickets.elrusc.org" target="_blank" rel="noopener noreferrer" class="btn-ticket">
+                            <i class="fas fa-ticket-alt"></i> Comprar entrades
+                        </a>
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Tarot+Escape+Room+-+El+Rusc&dates=20270123T160000Z/20270123T210000Z&details=Escape+room+gratu%C3%AFt+de+misteri+i+terror.+Reserva+a+https://tickets.elrusc.org&location=Mol%C3%AD+Jove,+Molins+de+Rei"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-calendar-ghost">
+                            <i class="far fa-calendar-plus"></i> Calendari
+                        </a>
+                    </div>
                 </div>
-                <div class="agenda-info">
-                    <h3 style="color: #555;">Els Misteris de la Fàbrica Ferrer i Mora</h3>
-                    <p>Re-Edició l'escape room a una nova ubicació, amb moltes més dates i nous elements.</p>
-                    <div class="tags">
-                        <span class="tag"><i class="fas fa-handshake"></i> AVV Les Guardioles</span>
+
+                <!-- 24 gener 2027 -->
+                <div class="agenda-item">
+                    <div class="agenda-date">
+                        <span class="day">24</span>
+                        <span class="month">Gen</span>
+                        <span class="year">2027</span>
+                    </div>
+                    <div class="agenda-info">
+                        <h3>Tarot: Escape Room</h3>
+                        <p>Escape room de misteri i terror a la planta baixa del Molí Jove (Zona Zero). Places limitades.</p>
+                        <div class="tags">
+                            <span class="tag free"><i class="fas fa-ticket-alt"></i> Gratuït</span>
+                            <span class="tag"><i class="fas fa-map-marker-alt"></i> Molí Jove – Zona Zero</span>
+                            <span class="tag"><i class="fas fa-user-check"></i> +16 anys</span>
+                        </div>
+                    </div>
+                    <div class="agenda-actions">
+                        <a href="https://tickets.elrusc.org" target="_blank" rel="noopener noreferrer" class="btn-ticket">
+                            <i class="fas fa-ticket-alt"></i> Comprar entrades
+                        </a>
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Tarot+Escape+Room+-+El+Rusc&dates=20270124T160000Z/20270124T210000Z&details=Escape+room+gratu%C3%AFt+de+misteri+i+terror.+Reserva+a+https://tickets.elrusc.org&location=Mol%C3%AD+Jove,+Molins+de+Rei"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-calendar-ghost">
+                            <i class="far fa-calendar-plus"></i> Calendari
+                        </a>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- 2025 -->
-            <div class="agenda-item">
-                <div class="agenda-date" style="background: #f5f5f5; color: #888;">
-                    <span class="day">24</span>
-                    <span class="month">Oct</span>
-                    <span class="year">2025</span>
-                </div>
-                <div class="agenda-info">
-                    <h3 style="color: #555;">Els Misteris de la Fàbrica Ferrer i Mora</h3>
-                    <p>Primera Edició de l'escape room a la Federació Obrera</p>
-                    <div class="tags">
-                        <span class="tag"><i class="fas fa-handshake"></i> Ajuntament de Molins de Rei</span>
-                    </div>
+        <!-- ESDEVENIMENTS PASSATS -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title muted">
+                    <i class="fas fa-history"></i>
+                    <h2>Esdeveniments passats</h2>
                 </div>
             </div>
 
-            <div class="agenda-item">
-                <div class="agenda-date" style="background: #f5f5f5; color: #888;">
-                    <span class="day">12</span>
-                    <span class="month">Jul</span>
-                    <span class="year">2025</span>
+            <div class="agenda-list">
+                <!-- Terror Les Conserves 2026 -->
+                <div class="agenda-item past">
+                    <div class="agenda-date">
+                        <span class="day">31</span>
+                        <span class="month">Oct</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="agenda-info">
+                        <h3>Terror Les Conserves</h3>
+                        <p>Edició 2026 «La boda»: recuperació de l'activitat coorganitzada per El Rusc.</p>
+                        <div class="tags">
+                            <span class="tag"><i class="fas fa-handshake"></i> AVV Les Guardioles</span>
+                            <span class="tag"><i class="fas fa-handshake"></i> Ajuntament de Molins de Rei</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="agenda-info">
-                    <h3 style="color: #777;">Molinspoly</h3>
-                    <p>Sessió no realitzada per causes meteorològiques.</p>
-                    <div class="tags">
-                        <span class="tag canceled"><i class="fas fa-ban"></i> Cancel·lat</span>
-                        <span class="tag"><i class="fas fa-handshake"></i> Ajuntament de Molins de Rei</span>
+
+                <!-- 2026 -->
+                <div class="agenda-item past">
+                    <div class="agenda-date">
+                        <span class="day">20</span>
+                        <span class="month">Jul</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="agenda-info">
+                        <h3>Els Misteris de la Fàbrica Ferrer i Mora</h3>
+                        <p>Sessió especial «Estiu Jove 2026».</p>
+                        <div class="tags">
+                            <span class="tag"><i class="fas fa-handshake"></i> Ajuntament de Molins de Rei</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="agenda-item past">
+                    <div class="agenda-date">
+                        <span class="day">09</span>
+                        <span class="month">Jul</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="agenda-info">
+                        <h3>Molinspoly</h3>
+                        <p>Sessió especial «Estiu Jove 2026».</p>
+                        <div class="tags">
+                            <span class="tag"><i class="fas fa-handshake"></i> Ajuntament de Molins de Rei</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="agenda-item past">
+                    <div class="agenda-date">
+                        <span class="day" style="font-size: 1.25rem;">27-09</span>
+                        <span class="month">Mar–Mai</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="agenda-info">
+                        <h3>Els Misteris de la Fàbrica Ferrer i Mora</h3>
+                        <p>Reedició de l'escape room en una nova ubicació, amb moltes més dates i nous elements.</p>
+                        <div class="tags">
+                            <span class="tag"><i class="fas fa-handshake"></i> AVV Les Guardioles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2025 -->
+                <div class="agenda-item past">
+                    <div class="agenda-date">
+                        <span class="day">24</span>
+                        <span class="month">Oct</span>
+                        <span class="year">2025</span>
+                    </div>
+                    <div class="agenda-info">
+                        <h3>Els Misteris de la Fàbrica Ferrer i Mora</h3>
+                        <p>Primera edició de l'escape room a la Federació Obrera.</p>
+                        <div class="tags">
+                            <span class="tag"><i class="fas fa-handshake"></i> Ajuntament de Molins de Rei</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="agenda-item past">
+                    <div class="agenda-date">
+                        <span class="day">12</span>
+                        <span class="month">Jul</span>
+                        <span class="year">2025</span>
+                    </div>
+                    <div class="agenda-info">
+                        <h3>Molinspoly</h3>
+                        <p>Sessió no realitzada per causes meteorològiques.</p>
+                        <div class="tags">
+                            <span class="tag canceled"><i class="fas fa-ban"></i> Cancel·lat</span>
+                            <span class="tag"><i class="fas fa-handshake"></i> Ajuntament de Molins de Rei</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="agenda-item past">
+                    <div class="agenda-date">
+                        <span class="day">11</span>
+                        <span class="month">Jul</span>
+                        <span class="year">2025</span>
+                    </div>
+                    <div class="agenda-info">
+                        <h3>Molinspoly</h3>
+                        <p>Primera edició del gran joc de taula de Molins de Rei.</p>
+                        <div class="tags">
+                            <span class="tag"><i class="fas fa-handshake"></i> Ajuntament de Molins de Rei</span>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <div class="agenda-item">
-                <div class="agenda-date" style="background: #f5f5f5; color: #888;">
-                    <span class="day">11</span>
-                    <span class="month">Jul</span>
-                    <span class="year">2025</span>
-                </div>
-                <div class="agenda-info">
-                    <h3 style="color: #555;">Molinspoly</h3>
-                    <p>Primera edició del gran joc de taula de Molins de Rei</p>
-                    <div class="tags">
-                        <span class="tag"><i class="fas fa-handshake"></i> Ajuntament de Molins de Rei</span>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+        </section>
 
     </main>
 
